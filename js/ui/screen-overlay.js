@@ -275,9 +275,6 @@
         animation: jungleSwayLianeRight 8.2s ease-in-out infinite;
       }
 
-      /* =================================================================
-         LEAF-ATTACHED PERCHED FAIRIES (Inherit Parent Leaf Sway Directly)
-         ================================================================= */
       .fph-leaf-fairy {
         position: absolute;
         z-index: 3;
@@ -354,20 +351,12 @@
         50%      { filter: drop-shadow(0 0 ${glowMaxPx}px ${glowColor}); }
       }
 
-      .fph-fairy-img {
+      .fph-fairy-svg {
         width: 100%;
         height: 100%;
-        object-fit: contain;
         display: block;
       }
 
-      .fph-fairy-svg {
-        display: block;
-      }
-
-      /* =================================================================
-         TOP 0/5 COLLECTION COUNTER (Same Background Layer Inside Overlay)
-         ================================================================= */
       #fph-counter-wrap {
         position: absolute;
         left: ${FP.counterPosX || '50%'};
@@ -1021,28 +1010,7 @@
     const visualEl = document.createElement('div');
     visualEl.className = 'fph-fairy-visual';
     visualEl.style.animationDelay = `${(index * 0.45).toFixed(2)}s`;
-
-    const configuredSrc = String(THEME.fairyImageSrc || './assets/fairy.png').trim();
-    const isPlaceholderSrc = !configuredSrc || configuredSrc.includes('[PATH/FILENAME');
-
-    if (isPlaceholderSrc) {
-      visualEl.innerHTML = window.FairyKit.createFallbackFairySvg(`fphLeaf_${index}`, 'fph-fairy-svg');
-    } else {
-      const img = document.createElement('img');
-      img.className = 'fph-fairy-img';
-      img.src = configuredSrc;
-      img.alt = '';
-      img.decoding = 'async';
-
-      img.addEventListener('error', () => {
-        if (FP.debugLogs) {
-          console.warn(`⚠️ Perched fairy image not found at "${configuredSrc}" — showing glowing SVG fallback.`);
-        }
-        visualEl.innerHTML = window.FairyKit.createFallbackFairySvg(`fphLeaf_${index}`, 'fph-fairy-svg');
-      }, { once: true });
-
-      visualEl.appendChild(img);
-    }
+    visualEl.innerHTML = window.FairyKit.createFallbackFairySvg(`fphLeaf_${index}`, 'fph-fairy-svg');
 
     orientEl.appendChild(visualEl);
     appearEl.appendChild(orientEl);
@@ -1163,10 +1131,10 @@
     document.body.appendChild(wrapper);
 
     // =====================================================================
-    // STRICT VISIBILITY GATE: Stays hidden until introDone && qrEverFound
+    // STRICT VISIBILITY GATE: Hidden until introDone && qrEverFound
     //   - introDone === false -> hidden during 2D intro & green doors
     //   - introDone === true && qrEverFound === false -> clean live camera
-    //   - introDone === true && qrEverFound === true -> smoothly reveals ONCE
+    //   - introDone === true && qrEverFound === true -> reveals ONCE smoothly
     // =====================================================================
     const introActive = Boolean(INTRO_CFG.introEnabled);
     let introDone = !introActive || Boolean(
@@ -1239,7 +1207,6 @@
 
     const applyOneCollectedFairy = () => {
       if (!FP.enabled) return;
-      // Collecting a fairy implies QR was scanned & intro finished
       introDone = true;
       qrEverFound = true;
       revealOverlay();
@@ -1295,7 +1262,7 @@
 
     const sceneEl = document.querySelector('a-scene');
 
-    // Track intro completion (unlocks gate ONLY if QR has already been scanned)
+    // Track intro completion (unlocks HUD ONLY if QR has already been scanned)
     if (introActive) {
       window.addEventListener('intro-sequence-complete', setIntroDone, { once: true });
     }
@@ -1306,7 +1273,7 @@
 
       if (sceneEl) {
         const onQrScanned = ({ detail }) => {
-          if (!detail || !detail.name || detail.name === QR_TARGET_NAME) {
+          if (detail && detail.name === QR_TARGET_NAME) {
             sceneEl.removeEventListener('xrimagefound', onQrScanned);
             setQrScanned();
           }
@@ -1333,7 +1300,7 @@
       revealOverlay();
     }
 
-    // Shared HUD controller called directly by handoff-to-world.js (on first xrimagefound)
+    // Shared HUD controller called by handoff-to-world.js (on first xrimagefound)
     // and intro-sequence.js (on intro completion)
     window.JungleHud = {
       setQrScanned: setQrScanned,

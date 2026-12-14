@@ -7,14 +7,13 @@
     ctaOpenInNewTab: true,                       // true = new tab (with same-tab fallback if blocked) | false = same tab
 
     // =====================================================================
-    // 1. SHARED THEME TOKENS, ASSETS & RENDER ORDER PRIORITIES
+    // 1. SHARED THEME TOKENS & RENDER ORDER PRIORITIES
     // =====================================================================
     theme: {
       projectYellow:    '#ffe87c', // Exact matching yellow across buds & STAIR letter border
       sharedFontFamily: "'Shantell Sans', 'Comic Sans MS', 'Marker Felt', 'Trebuchet MS', cursive, sans-serif",
       loadGoogleFont:   true,
       googleFontHref:   'https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@600;700&display=swap',
-      fairyImageSrc:    './assets/fairy.png',
 
       // Strict WebGL depth-sorting tiers:
       //   QR Wall (4/5) -> Depth-Clear Barrier (15) -> Ceiling Vines, Berries & Fairies (20/21)
@@ -30,6 +29,7 @@
 
     // =====================================================================
     // 2. SINGLE SOURCE OF TRUTH — PROCEDURAL BULB FAIRY VISUALS & GLOW
+    //    Drives all 3D fairies and all 2D procedural SVG bulb fairies.
     // =====================================================================
     fairyVisuals: {
       sphereColor:             '#fffbe0',
@@ -50,7 +50,7 @@
     // =====================================================================
     fairyAudio: {
       fairySoundEnabled:         true,                      // Master toggle for fairy loop audio
-      fairySoundUrl:             './assets/FairySound.wav', // <<< REPLACE WITH YOUR .wav PATH RELATIVE TO index.html
+      fairySoundUrl:             './assets/fairy-loop.wav', // <<< REPLACE WITH YOUR .wav PATH RELATIVE TO index.html
       fairySoundVolume:          0.35,                      // Clamped 0.0 - 1.0
       fairySoundFadeInSec:       0.2,                       // Smooth fade-in when 0 -> 1 fairies appear on screen
       fairySoundFadeOutSec:      0.35,                      // Smooth fade-out when N -> 0 fairies remain on screen
@@ -414,7 +414,7 @@
             bottom:      'auto',
             left:        'auto',
             offsetX:     0,
-            offsetY:     0,
+            offsetY:     -4.5, // Vertical tweak in vh (~-38px / ~1 cm upward on mobile for gap above STAIR logo)
             scale:       1.0,
             rotationDeg: 0
           },

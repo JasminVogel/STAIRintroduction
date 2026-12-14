@@ -306,14 +306,9 @@
         }
       }
 
-      .fo-fairy-img {
+      .fo-fairy-svg {
         width: 100%;
         height: 100%;
-        object-fit: contain;
-        display: block;
-      }
-
-      .fo-fallback-svg {
         display: block;
       }
 
@@ -691,28 +686,7 @@
 
     const visualWrap = document.createElement('span');
     visualWrap.className = 'fo-btn-visual';
-
-    const src = String(THEME.fairyImageSrc || './assets/fairy.png').trim();
-    const isPlaceholderSrc = !src || src.includes('[PATH/FILENAME');
-
-    if (isPlaceholderSrc) {
-      visualWrap.innerHTML = FK.createFallbackFairySvg('foFairyBtn', 'fo-fallback-svg');
-    } else {
-      const img = document.createElement('img');
-      img.className = 'fo-fairy-img';
-      img.src = src;
-      img.alt = '';
-      img.decoding = 'async';
-
-      img.addEventListener('error', () => {
-        if (C.debugLogs) {
-          console.warn(`⚠️ 2D fairy image not found at "${src}" — showing glowing SVG fallback.`);
-        }
-        visualWrap.innerHTML = FK.createFallbackFairySvg('foFairyBtn', 'fo-fallback-svg');
-      }, { once: true });
-
-      visualWrap.appendChild(img);
-    }
+    visualWrap.innerHTML = FK.createFallbackFairySvg('foFairyBtn', 'fo-fairy-svg');
 
     buttonEl.appendChild(visualWrap);
     FK.bindIsolatedTap(buttonEl, handleFairyButtonClicked);
