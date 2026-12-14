@@ -621,11 +621,11 @@
       // Pulsation around the current grown scale
       ctaPulseEnabled:     true,
       ctaPulseSpeed:       3.2,
-      ctaPulseScaleAmount: 0.1,
+      ctaPulseScaleAmount: 0.3,
       ctaBorderPulseMin:   0.72,
-      ctaBorderPulseMax:   1.0,
+      ctaBorderPulseMax:   2.0,
       ctaUnlockTiming:     'after-sweep',
-      ctaHitboxPadding:    1.25,
+      ctaHitboxPadding:    2.25,
       ctaTapCooldownMs:    1200,
 
       // Trigger, intro swarm & 2/3 split
