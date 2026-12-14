@@ -343,7 +343,7 @@
       introSequence: {
         introEnabled:               true,             // Master toggle (false = skips 2D intro, slides doors on ready)
         introWaitForArReady:        true,             // true = waits for AR camera ready before 1s hold | false = immediate
-        introInitialHoldSec:        1.0,              // Hold existing green screen elements before 2D fairy enters
+        introInitialHoldSec:        0.3,              // Hold existing green screen elements before 2D fairy enters
 
         // 2D Fairy Wing Flutter (dynamic speed between calm flight/hover & pushing/exit effort)
         introWingFlapSpeedIdle:     24.0,             // Wing flutter speed (rad/sec) during gliding & wiggling
@@ -533,10 +533,10 @@
         factEnabled: true,
         facts: [
           'STAIR host regulary event ranging from parties to get-together to meet new friends.',
-          'Everything during the events, that is provided from STAIR, is FREE.',
-          'The most visited event every year is the Pub Crawl, with around 200 to 300 studies attending.',
-          'STAIR build a livingroom for studies to take a break from studing and play competitive games together. This room is located in the 4th floor.',
-          'STAIR-Members are your contact people. They are here for any issue happening at the school, if school related or mistreatment in any form.'
+          'STAIR offers a lot of FREE goods for students during their events.',
+          'The most visited event every semester is the Pub Crawl, with around 150 to 180 studies attending.',
+          'STAIR built a livingroom for studies to take a break from studing and play competitive games together. This room is located on the 4th floor.',
+          'STAIR members serve as your dedicated points of contact. They are here to support you with any school-related concerns, including academic challenges or any form of mistreatment.'
         ],
         randomStart:           true,
         factShowAt:            'on-hit',
