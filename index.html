@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>BachelorIntroduction - Wall-Aligned Ceiling Jungle</title>
+
+  <!-- 1. Official 8th Wall A-Frame (8frame) & Extras -->
+  <script src="https://cdn.8thwall.com/web/aframe/8frame-1.5.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.7.0/dist/aframe-extras.min.js"></script>
+
+  <!-- 2. 8th Wall Engine & XRExtras via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@8thwall/engine-binary@1/dist/xr.js" async crossorigin="anonymous" data-preload-chunks="slam"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@8thwall/landing-page@1/dist/landing-page.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@8thwall/xrextras@1/dist/xrextras.js" crossorigin="anonymous"></script>
+
+  <!-- 3. Shared Config, Shared Fairy Audio, Instant Loading Backdrop, Shared Fairy Toolkit & 2D Intro Sequence -->
+  <script src="./js/shared/app-config.js"></script>
+  <script src="./js/shared/fairy-audio.js"></script>
+  <script src="./js/ui/loading-screen.js"></script>
+  <script src="./js/shared/fairy-kit.js"></script>
+  <script src="./js/ui/intro-sequence.js"></script>
+
+  <!-- 4. World Bootstrap, Dead-Zone Orbit QR Anchor & Ceiling Grid -->
+  <script src="./js/world/ar-bootstrap.js"></script>
+  <script src="./js/world/handoff-to-world.js"></script>
+  <script src="./js/world/grid-tree-spawner.js"></script>
+
+  <!-- 5. Procedural Glow Berries & Golden Sprinkles -->
+  <script src="./js/berries/berry-builder.js"></script>
+  <script src="./js/berries/berry-particles.js"></script>
+
+  <!-- 6. Overlays, Regular Front-Approach Fairy & Berry Tap Raycaster
+          (fairy-overlay.js loads BEFORE berry-fairy.js & glow-berry.js for capture tap isolation) -->
+  <script src="./js/ui/fairy-overlay.js"></script>
+  <script src="./js/fairies/berry-fairy.js"></script>
+  <script src="./js/berries/glow-berry.js"></script>
+  <script src="./js/ui/screen-overlay.js"></script>
+
+  <!-- 7. Stair Logo Power-Up CTA Visuals & 5-Fairy Finale Director -->
+  <script src="./js/finale/stair-cta-visuals.js"></script>
+  <script src="./js/finale/stair-finale.js"></script>
+</head>
+
+<body>
+  <!-- Custom green backdrop + 2D interactive intro replaces xrextras-loading;
+       xrextras-runtime-error stays active. -->
+  <a-scene
+    xrextras-runtime-error>
+
+    <!-- 3D & IMAGE ASSETS (All paths resolve relative to index.html) -->
+    <a-assets timeout="10000">
+
+      <!-- === QR CODE FIXED IMAGE === -->
+      <img id="stair-png" src="./assets/STAIR.png" crossorigin="anonymous">
+
+      <!-- === CEILING RANDOM POOL ASSETS === -->
+      <a-asset-item id="ceiling-vine-glb" src="./assets/VineModel1.glb"></a-asset-item>
+      <!-- Add more Ceiling models here: -->
+      <!-- <a-asset-item id="ceiling-vine-2" src="./assets/VineModel2.glb"></a-asset-item> -->
+      <!-- <a-asset-item id="ceiling-vine-3" src="./assets/VineModel3.glb"></a-asset-item> -->
+
+    </a-assets>
+
+    <!-- SLAM CAMERA -->
+    <a-camera id="main-camera" position="0 1.6 0"></a-camera>
+
+    <!-- SCENE LIGHTING -->
+    <a-light type="ambient" intensity="0.85"></a-light>
+    <a-light type="directional" position="1 4 2" intensity="1.1"></a-light>
+
+    <!-- IMAGE TARGET ANCHOR + DEAD-ZONE ORBIT HAND-OFF -->
+    <xrextras-named-image-target
+      name="StairTarget"
+      handoff-to-world="handoffDelayMs: 1200">
+
+      <a-entity id="target-payload">
+
+        <!-- STANDALONE QR CODE WALL DISPLAY (Layer 2: renderOrder = 5;
+             old Ahorn wall vines & procedural flower removed) -->
+        <a-entity id="wall-vines" scale="0 0 0">
+
+          <!-- CENTER: Stair Logo PNG (powers up with alpha-hugging yellow letter border at 5/5) -->
+          <a-plane
+            id="stair-sign"
+            class="qr-fixed-image">
+          </a-plane>
+
+        </a-entity>
+
+      </a-entity>
+
+    </xrextras-named-image-target>
+
+    <!-- SLAM WORLD CONTAINER FOR CEILING VINES, TAP CUES, BERRIES, SPRINKLES, FAIRIES & FINALE CTA -->
+    <a-entity
+      id="world-jungle-container"
+      grid-tree-spawner
+      glow-berry-manager
+      berry-particle-manager
+      berry-fairy-manager
+      stair-finale-cta>
+    </a-entity>
+
+  </a-scene>
+</body>
+</html>

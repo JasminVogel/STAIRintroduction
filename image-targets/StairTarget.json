@@ -1,0 +1,23 @@
+{
+  "imagePath": "image-targets/StairTarget_luminance.jpg",
+  "metadata": null,
+  "name": "StairTarget",
+  "type": "PLANAR",
+  "properties": {
+    "left": 0,
+    "top": 80,
+    "width": 736,
+    "height": 981,
+    "isRotated": true,
+    "originalWidth": 736,
+    "originalHeight": 1140
+  },
+  "resources": {
+    "originalImage": "StairTarget_original.jpg",
+    "croppedImage": "StairTarget_cropped.jpg",
+    "thumbnailImage": "StairTarget_thumbnail.jpg",
+    "luminanceImage": "StairTarget_luminance.jpg"
+  },
+  "created": 1797092008257,
+  "updated": 1797092008257
+}
