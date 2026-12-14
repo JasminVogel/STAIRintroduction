@@ -202,7 +202,7 @@
         baseHaloRadiusScene: baseHalo,
         pulsePhase:          f.swarmPhase,
         pulseFreq:           10.5,
-        pulseAmp:            0.12
+        pulseAmp:            0.22
       });
     },
 

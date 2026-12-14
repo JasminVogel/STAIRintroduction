@@ -605,15 +605,15 @@
 
       // Yellow letter border around STAIR.png (no rectangular box)
       ctaLetterBorderEnabled:     true,
-      ctaLetterBorderThicknessPx: 8,
-      ctaLetterBorderSoftGlowPx:  10,
+      ctaLetterBorderThicknessPx: 10,
+      ctaLetterBorderSoftGlowPx:  13,
       ctaLetterBorderCanvasPadPx: 28,
       ctaLetterBorderOpacity:     0.96,
 
       // Progressive Stair Logo growth as each staggered fairy arrives
       ctaGrowOnArrivalEnabled: true,
-      ctaStartScaleMultiplier: 1.0,        // Initial scale relative to base Stair Logo size
-      ctaMaxScaleMultiplier:   1.45,       // Final powered-up scale once all fairies arrive
+      ctaStartScaleMultiplier: 2.0,        // Initial scale relative to base Stair Logo size
+      ctaMaxScaleMultiplier:   3.65,       // Final powered-up scale once all fairies arrive
       ctaGrowSmoothSpeed:      5.0,        // Smooth swell speed after each arrival
       ctaArrivalBumpAmount:    0.06,       // Quick pop/overshoot on each arrival (0 = disable)
       ctaGrowEasing:           'ease-out', // 'linear' | 'ease-out'
@@ -621,9 +621,9 @@
       // Pulsation around the current grown scale
       ctaPulseEnabled:     true,
       ctaPulseSpeed:       3.2,
-      ctaPulseScaleAmount: 0.3,
-      ctaBorderPulseMin:   0.72,
-      ctaBorderPulseMax:   2.0,
+      ctaPulseScaleAmount: 0.5,
+      ctaBorderPulseMin:   1.72,
+      ctaBorderPulseMax:   4.0,
       ctaUnlockTiming:     'after-sweep',
       ctaHitboxPadding:    2.25,
       ctaTapCooldownMs:    1200,
