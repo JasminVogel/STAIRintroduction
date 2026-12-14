@@ -3,8 +3,8 @@
   const C = Object.assign({
     fairySoundEnabled:         true,
     fairySoundUrl:             './assets/FairySound.wav',
-    fairySoundVolume:          0.35,
-    fairySoundFadeInSec:       0.2,
+    fairySoundVolume:          0.05,
+    fairySoundFadeInSec:       0.00,
     fairySoundFadeOutSec:      0.35,
     fairySoundRequireOnScreen: true,
     fairySoundPlayInIntro:     true,

@@ -50,10 +50,10 @@
     // =====================================================================
     fairyAudio: {
       fairySoundEnabled:         true,                      // Master toggle for fairy loop audio
-      fairySoundUrl:             './assets/fairy-loop.wav', // <<< REPLACE WITH YOUR .wav PATH RELATIVE TO index.html
-      fairySoundVolume:          0.35,                      // Clamped 0.0 - 1.0
-      fairySoundFadeInSec:       0.2,                       // Smooth fade-in when 0 -> 1 fairies appear on screen
-      fairySoundFadeOutSec:      0.35,                      // Smooth fade-out when N -> 0 fairies remain on screen
+      fairySoundUrl:             './assets/FairySound.wav', // <<< REPLACE WITH YOUR .wav PATH RELATIVE TO index.html
+      fairySoundVolume:          0.15,                      // Clamped 0.0 - 1.0
+      fairySoundFadeInSec:       0.0,                       // Smooth fade-in when 0 -> 1 fairies appear on screen
+      fairySoundFadeOutSec:      0.55,                      // Smooth fade-out when N -> 0 fairies remain on screen
       fairySoundRequireOnScreen: true,                      // true = frustum/viewport check | false = any active fairy
       fairySoundPlayInIntro:     true,                      // Play while the 2D intro fairy is visible (after 1st tap unlock)
       fairySoundPlayInOverlay:   true,                      // Play while the clickable 2D fairy overlay button is visible
@@ -130,7 +130,7 @@
       modelPool: [
         { id: '#ceiling-vine-glb', flipZ: 0, yOffset: 0.0, scaleAdjust: 1.0, weight: 3 }
       ],
-      vineHitboxWidthMultiplier: 2.0,
+      vineHitboxWidthMultiplier: 1.5,
       ceilingHeightOffset:       7.0,
       wallDepthBuffer:          -50.0,
       gridOffsetX:               0.0,
@@ -140,10 +140,10 @@
       gridSubdivisionsX:         10,
       gridSubdivisionsZ:         10,
       minTreesPerCell:           1,
-      maxTreesPerCell:           4,
-      minTreeDistance:           7.0,
-      minTreeScale:              7,
-      maxTreeScale:              16
+      maxTreesPerCell:           10,
+      minTreeDistance:           6.5,
+      minTreeScale:              10,
+      maxTreeScale:              26
     },
 
     // =====================================================================
@@ -211,7 +211,7 @@
         arilEmissiveIntensity: 0.0,
 
         openAuraEnabled:  false,
-        openAuraRadius:   0.62,
+        openAuraRadius:   1.42,
         openAuraColor:    '#ff6b4a',
         openAuraOpacity:  0.22,
 
@@ -226,7 +226,7 @@
         maxFallDistance:           5.95,
         particleCount:             56,
         initialBurstRatio:         0.45,
-        particleSize:              0.0722,
+        particleSize:              0.0822,
         sizeVariation:             0.70,
         spreadRadius:              0.56,
         verticalJitter:            0.32,
@@ -266,8 +266,8 @@
         normalBerryFairyChance:       0.4,   // 40% chance from the 2nd manually opened berry onward
         finaleAlwaysHasFairy:         true,  // 100% override for berries opened during the Stair Logo finale
         applyChanceInFreePlay:        true,  // true = manual taps after 5/5 keep chance | false = always spawn
-        maxConsecutiveEmptyBerries:   0,     // 0 = disabled (pure RNG); e.g. 2 = force fairy after 2 empties
-        emptyBerrySprinkleMultiplier: 1.0,   // 1.0 = identical sprinkles on empty berries; e.g. 0.6 = subtler burst
+        maxConsecutiveEmptyBerries:   5,     // 0 = disabled (pure RNG); e.g. 2 = force fairy after 2 empties
+        emptyBerrySprinkleMultiplier: 0.8,   // 1.0 = identical sprinkles on empty berries; e.g. 0.6 = subtler burst
         debugLogs:                    false  // Console-only roll/result logging (never drawn on screen)
       }
     },
@@ -279,14 +279,14 @@
       enabled:   true,
       debugLogs: false,
 
-      spawnDelaySec:     0.5,
+      spawnDelaySec:     0.2,
       allowMultiple:     true,
       spawnOffsetY:     -0.35,
       spawnForwardNudge: 0.35,
 
-      waitOffsetBelowFlowerY:  0.56,
+      waitOffsetBelowFlowerY:  0.66,
       dropDownDurationSec:     0.3,
-      hoverWaitDurationSec:    2.0,
+      hoverWaitDurationSec:    1.0,
       hoverBobAmplitude:       0.02,
       hoverBobSpeed:           4.0,
       hoverWingFlapMultiplier: 1.0,
@@ -493,7 +493,7 @@
           counterEnabled:             true,
           counterFormat:              '{current}/{total}',
           counterPosX:                '50%',
-          counterPosY:                '16px',
+          counterPosY:                '30px',
           counterFontSizePx:          26,
           counterFontWeight:          700,
           counterLetterSpacing:       '0.04em',
@@ -518,12 +518,12 @@
         debugLogs: false,
 
         tintStartDistance: 1.2,
-        tintColorRgb:      '255, 248, 214',
-        tintMaxOpacity:    0.55,
+        tintColorRgb:      '116, 166, 93',
+        tintMaxOpacity:    0.65,
         tintUseRadialGlow: true,
         tintCurvePower:    1.35,
 
-        fairyButtonDelaySec:     3.0,
+        fairyButtonDelaySec:     2.5,
         fairyButtonPosX:         '50%',
         fairyButtonPosY:         '80%',
         fairyButtonSizePx:       145,
@@ -532,11 +532,11 @@
 
         factEnabled: true,
         facts: [
-          'Look up into the canopy and tap a glowing vine tip to grow a golden Glow Berry.',
-          'Tap a closed Glow Berry a second time to peel open its petals and release golden sparkles.',
-          'In tropical rainforests, hanging lianas can climb more than 60 meters to reach sunlit canopies.',
-          'Some forest plants evolve bright fruit contrast specifically to catch attention in dim shade.',
-          'Walk slowly beneath the hanging vines to discover open spots across the ceiling grid.'
+          'STAIR host regulary event ranging from parties to get-together to meet new friends.',
+          'Everything during the events, that is provided from STAIR, is FREE.',
+          'The most visited event every year is the Pub Crawl, with around 200 to 300 studies attending.',
+          'STAIR build a livingroom for studies to take a break from studing and play competitive games together. This room is located in the 4th floor.',
+          'STAIR-Members are your contact people. They are here for any issue happening at the school, if school related or mistreatment in any form.'
         ],
         randomStart:           true,
         factShowAt:            'on-hit',
@@ -544,7 +544,7 @@
         factFadeInDelaySec:    0.15,
         factFadeInSec:         0.55,
         factPosX:              '50%',
-        factPosY:              '22%',
+        factPosY:              '40%',
         factMaxWidth:          '84vw',
         factMaxWidthPx:        440,
         factFontSizePx:        20,
