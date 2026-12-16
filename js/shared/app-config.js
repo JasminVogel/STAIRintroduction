@@ -132,7 +132,7 @@
       ],
       vineHitboxWidthMultiplier: 1.5,
       ceilingHeightOffset: 7.0,
-      wallDepthBuffer: -80.0,
+      wallDepthBuffer: -40.0,
       gridOffsetX: 0.0,
       gridOffsetZ: 0.0,
       spawnAreaWidthX: 70.0,
