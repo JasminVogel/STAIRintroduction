@@ -343,7 +343,7 @@
       introSequence: {
         introEnabled: true,             // Master toggle (false = skips 2D intro, slides doors on ready)
         introWaitForArReady: true,             // true = waits for AR camera ready before 1s hold | false = immediate
-        introInitialHoldSec: 0.3,              // Hold existing green screen elements before 2D fairy enters
+        introInitialHoldSec: 0.0,              // Hold existing green screen elements before 2D fairy enters
 
         // 2D Fairy Wing Flutter (dynamic speed between calm flight/hover & pushing/exit effort)
         introWingFlapSpeedIdle: 24.0,             // Wing flutter speed (rad/sec) during gliding & wiggling
@@ -355,7 +355,7 @@
         introPushAttemptsPerItem: 2,                // 2 = 1st effort bump + recoil, then determined full shove off-screen
         introPushWobbleAmp: 4.5,              // Strain jitter & element wobble amplitude (px)
         introPushDurationSec: 0.90,             // Duration (sec) of the final determined follow-through shove per item
-        introPushFairySpeed: 1.0,              // Overall speed multiplier for approach & top-exit flights
+        introPushFairySpeed: 2.0,              // Overall speed multiplier for approach & top-exit flights
 
         // Downward 2D Vine & Clickable 2D Glow Berry Sphere
         introVineAssetPath: 'procedural-svg', // 'procedural-svg' or optional PNG path (e.g. './assets/vine.png')
@@ -364,7 +364,7 @@
         introPressMeText: 'Press me',       // Matches fairy-overlay.js font & pointing SVG arrow
 
         // Berry-Matched Emergence -> Glide Down -> Wiggle in Place
-        introUseNormalFairySpawnDelay: true,          // true = reads berryFairy.spawnDelaySec (0.5s) directly from above
+        introUseNormalFairySpawnDelay: false,          // true = reads berryFairy.spawnDelaySec (0.5s) directly from above
         introFairyDropDurationSec: null,          // null = mirrors berryFairy.dropDownDurationSec (0.3s); or set custom sec
         introFairyDropDistancePx: 108,           // Downward glide distance (px) from opened berry center to wait spot
         introFairyWiggleAmpPx: 8,             // Gentle vertical bob amplitude (px) while hovering below berry
@@ -372,7 +372,7 @@
         introFairyWiggleSpeed: 4.2,           // Wiggle & bob rhythm (rad/sec)
 
         // End-Frame Hold -> Extra 2.0s Playful 2D Fly-Around -> Upward Green Doors Exit
-        introFairyHoldAfterSettleSec: 3.0,           // Hold duration (sec) wiggling below opened berry before fly-around
+        introFairyHoldAfterSettleSec: 2.0,           // Hold duration (sec) wiggling below opened berry before fly-around
         introFairyExtraFlyAroundSec: 2.0,           // Extra 2.0s of active 2D figure-8 flight before doors slide upward
         introFlyAroundSpeed: 1.0,           // Loop speed multiplier (1.0 = one full graceful figure-8 in 2.0s)
         introFlyAroundSpreadX: 0.32,          // Horizontal loop reach (fraction of viewport width, clamped to margins)
